@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analysis Results – LabelScanner AI</title>
+  <meta name="description" content="AI-powered cosmetic ingredient safety analysis results tailored to your skin type." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/results.css" />
+</head>
+<body>
+  <div class="blob-container" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav-brand">
+      <div class="brand-icon">🧴</div>
+      <span>LabelScanner <span class="gradient-text">AI</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="profile.html">Skin Profile</a></li>
+      <li><a href="scanner.html">Scan</a></li>
+    </ul>
+    <a href="scanner.html" class="btn btn-ghost">← New Scan</a>
+  </nav>
+
+  <!-- No results fallback -->
+  <div id="no-results" class="hidden" style="
+    min-height:80vh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; gap:1rem; padding:2rem;">
+    <div style="font-size:4rem">🔍</div>
+    <h2>No Results Found</h2>
+    <p>It looks like no analysis has been run yet.</p>
+    <a href="scanner.html" class="btn btn-primary btn-lg">Go to Scanner →</a>
+  </div>
+
+  <!-- Results Page -->
+  <main class="page-container" id="results-page" style="display:none">
+    <div class="container results-layout">
+
+      <!-- Steps -->
+      <div class="steps" aria-label="Setup progress">
+        <div class="step"><div class="step-dot done">✓</div></div>
+        <div class="step-line done"></div>
+        <div class="step"><div class="step-dot done">✓</div></div>
+        <div class="step-line done"></div>
+        <div class="step"><div class="step-dot active">3</div></div>
+      </div>
+
+      <!-- Score Hero Card -->
+      <div class="glass-card score-hero" id="score-hero">
+        <div class="score-gauge-wrap">
+          <svg class="gauge-svg" width="130" height="130" viewBox="0 0 130 130" aria-hidden="true">
+            <circle class="gauge-bg" cx="65" cy="65" r="50" />
+            <circle class="gauge-fill" id="gauge-fill" cx="65" cy="65" r="50" />
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-score" id="gauge-score-num">0</div>
+            <div class="gauge-label">/ 100</div>
+          </div>
+        </div>
+
+        <div class="score-info">
+          <div id="safety-pill" class="safety-pill">⚠️ Analyzing…</div>
+          <h2 style="margin-bottom:var(--space-3)">Safety Analysis</h2>
+          <p class="score-summary" id="score-summary">Loading your personalized analysis…</p>
+
+          <!-- Skin profile tag -->
+          <div class="profile-mini" id="result-profile" style="margin-top:var(--space-4);margin-bottom:0">
+            <span>👤</span>
+            <span style="color:var(--text-400);font-size:0.82rem">No skin profile</span>
+          </div>
+
+          <!-- Stats -->
+          <div class="score-stats">
+            <div class="stat-item">
+              <div class="stat-num" id="stat-harmful" style="color:var(--danger)">–</div>
+              <div class="stat-label">Harmful</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num" id="stat-caution" style="color:var(--warning)">–</div>
+              <div class="stat-label">Caution</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num" id="stat-safe" style="color:var(--success)">–</div>
+              <div class="stat-label">Safe</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num" id="stat-total">–</div>
+              <div class="stat-label">Total</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Concerns Banner -->
+      <div class="concerns-banner" id="concerns-banner">
+        <span style="font-size:1.5rem;flex-shrink:0">🚨</span>
+        <div>
+          <div style="font-weight:700;color:var(--danger);margin-bottom:var(--space-2)">Top Concerns for Your Skin</div>
+          <ul class="concerns-list" id="concerns-list"></ul>
+        </div>
+      </div>
+
+      <!-- Personalized Tip -->
+      <div class="tip-card" id="tip-card">
+        <span class="tip-icon">💡</span>
+        <div>
+          <div style="font-weight:700;font-size:0.88rem;color:var(--primary-light);margin-bottom:4px">Personalized Tip</div>
+          <p class="tip-text" id="tip-text">Loading…</p>
+        </div>
+      </div>
+
+      <!-- Ingredients Section -->
+      <div class="ingredients-section">
+        <div class="section-title">
+          <div class="icon icon-purple">🧪</div>
+          Ingredient Breakdown
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-tab active-all" data-filter="all" role="tab">All</button>
+          <button class="filter-tab" data-filter="harmful" role="tab">🔴 Harmful</button>
+          <button class="filter-tab" data-filter="caution" role="tab">🟡 Caution</button>
+          <button class="filter-tab" data-filter="safe" role="tab">🟢 Safe</button>
+        </div>
+
+        <div id="ingredients-list">
+          <!-- Populated by results.js -->
+          <div class="skeleton" style="height:60px;margin-bottom:12px;border-radius:12px"></div>
+          <div class="skeleton" style="height:60px;margin-bottom:12px;border-radius:12px"></div>
+          <div class="skeleton" style="height:60px;margin-bottom:12px;border-radius:12px"></div>
+        </div>
+      </div>
+
+      <!-- Alternatives Section -->
+      <div class="section-title">
+        <div class="icon icon-green">✨</div>
+        Safer Alternatives
+      </div>
+      <div class="alternatives-grid" id="alternatives-grid">
+        <div class="skeleton" style="height:100px;border-radius:12px"></div>
+        <div class="skeleton" style="height:100px;border-radius:12px"></div>
+        <div class="skeleton" style="height:100px;border-radius:12px"></div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="results-actions">
+        <a href="scanner.html" class="btn btn-primary btn-lg" id="scan-again-btn">
+          📸 Scan Another Product
+        </a>
+        <button class="btn btn-ghost btn-lg" id="share-btn" onclick="shareResults()">
+          🔗 Share Results
+        </button>
+        <button class="btn btn-ghost btn-lg" id="print-btn" onclick="window.print()">
+          🖨️ Save as PDF
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/profile.js"></script>
+  <script src="js/ingredient_db.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/results.js"></script>
+  <script>
+    // Load results from session storage
+    const results = API.loadResults();
+
+    if (!results) {
+      document.getElementById('no-results').classList.remove('hidden');
+    } else {
+      document.getElementById('results-page').style.display = 'block';
+      // Render after a small delay so gauge animation is visible
+      requestAnimationFrame(() => {
+        ResultsModule.renderResults(results);
+      });
+    }
+
+    async function shareResults() {
+      const text = `I just scanned a cosmetic product with LabelScanner AI 🧴\nSafety Score: ${results?.data?.overall_score}/100\n\nKnow what's in YOUR products: open LabelScanner AI`;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: 'My Skin Safety Report', text });
+        } else {
+          await navigator.clipboard.writeText(text);
+          API.showToast('Results copied to clipboard!', 'success');
+        }
+      } catch { API.showToast('Could not share', 'error'); }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+/* ── Scanner Page Styles ── */
+
+.scanner-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  align-items: start;
+  padding: var(--space-8) 0 var(--space-12);
+}
+
+/* ── Tabs ── */
+.tab-switcher {
+  display: flex;
+  background: var(--bg-700);
+  border-radius: var(--radius-full);
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: var(--space-6);
+}
+
+.tab-btn {
+  flex: 1;
+  padding: var(--space-3) var(--space-4);
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-300);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(124,58,237,0.4);
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fade-in 0.3s ease; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Camera Panel ── */
+.camera-container {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-700);
+  aspect-ratio: 4/3;
+  border: 2px solid var(--border);
+  transition: border-color var(--transition-base);
+}
+
+.camera-container.active { border-color: var(--primary); box-shadow: var(--glow-purple); }
+
+#camera-feed {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.camera-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  background: rgba(10,10,15,0.7);
+  transition: opacity var(--transition-base);
+}
+.camera-overlay.hidden { opacity: 0; pointer-events: none; }
+
+.camera-icon {
+  width: 64px; height: 64px;
+  background: var(--bg-glass);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+}
+
+/* Scan frame animation */
+.scan-frame {
+  position: absolute;
+  inset: 16px;
+  border-radius: var(--radius-md);
+  pointer-events: none;
+  display: none;
+}
+.camera-container.active .scan-frame { display: block; }
+
+.scan-frame::before,
+.scan-frame::after {
+  content: '';
+  position: absolute;
+  width: 28px; height: 28px;
+  border-color: var(--accent);
+  border-style: solid;
+}
+.scan-frame::before { top: 0; left: 0; border-width: 3px 0 0 3px; border-radius: 4px 0 0 0; }
+.scan-frame::after  { bottom: 0; right: 0; border-width: 0 3px 3px 0; border-radius: 0 0 4px 0; }
+
+.scan-frame .corner-tr,
+.scan-frame .corner-bl {
+  position: absolute;
+  width: 28px; height: 28px;
+  border-color: var(--accent);
+  border-style: solid;
+}
+.scan-frame .corner-tr { top: 0; right: 0; border-width: 3px 3px 0 0; border-radius: 0 4px 0 0; }
+.scan-frame .corner-bl { bottom: 0; left: 0; border-width: 0 0 3px 3px; border-radius: 0 0 0 4px; }
+
+.scan-line {
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  box-shadow: 0 0 12px var(--accent);
+  animation: scan 2.5s ease-in-out infinite;
+  top: 0;
+}
+@keyframes scan {
+  0%   { top: 10%; opacity: 1; }
+  50%  { top: 88%; opacity: 1; }
+  100% { top: 10%; opacity: 0.3; }
+}
+
+/* ── Camera Controls ── */
+.camera-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.capture-btn {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border: 4px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: 0 4px 24px rgba(124,58,237,0.5);
+  transition: all var(--transition-spring);
+}
+.capture-btn:hover { transform: scale(1.06); box-shadow: 0 6px 32px rgba(124,58,237,0.7); }
+.capture-btn:active { transform: scale(0.96); }
+
+/* ── OCR Preview ── */
+.ocr-preview {
+  background: var(--bg-700);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  font-size: 0.85rem;
+  color: var(--text-300);
+  min-height: 80px;
+  white-space: pre-wrap;
+  display: none;
+}
+.ocr-preview.has-text {
+  display: block;
+  color: var(--text-200);
+  border-color: var(--accent);
+  animation: fade-in 0.3s ease;
+}
+
+/* ── Right Panel: Ingredient List ── */
+.ingredient-panel .glass-card { padding: var(--space-6); }
+
+.ingredient-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.ingredient-count {
+  font-size: 0.8rem;
+  color: var(--text-300);
+  background: var(--bg-600);
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+}
+
+.ingredient-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-height: 60px;
+  margin-bottom: var(--space-5);
+}
+
+.ingredient-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-600);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  color: var(--text-200);
+  animation: tag-pop 0.2s var(--transition-spring);
+}
+@keyframes tag-pop {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.tag-remove {
+  background: none;
+  border: none;
+  color: var(--text-400);
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 0;
+  line-height: 1;
+  transition: color var(--transition-fast);
+}
+.tag-remove:hover { color: var(--danger); }
+
+.add-ingredient-row {
+  display: flex;
+  gap: var(--space-2);
+}
+.add-ingredient-row input { border-radius: var(--radius-full); }
+
+/* ── Manual Entry Paste Box ── */
+.paste-hint {
+  font-size: 0.8rem;
+  color: var(--text-400);
+  margin-top: var(--space-2);
+}
+
+/* ── Skin Profile Mini ── */
+.profile-mini {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-700);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  margin-bottom: var(--space-5);
+  font-size: 0.9rem;
+}
+
+.profile-mini .skin-type-badge {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  padding: 2px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .scanner-layout {
+    grid-template-columns: 1fr;
+  }
+}

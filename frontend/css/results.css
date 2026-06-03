@@ -1,0 +1,388 @@
+/* ── Results Page Styles ── */
+
+.results-layout {
+  padding: var(--space-8) 0 var(--space-16);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ── Score Hero ── */
+.score-hero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-10);
+  margin-bottom: var(--space-8);
+  text-align: left;
+}
+
+.score-gauge-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.gauge-svg { transform: rotate(-90deg); }
+
+.gauge-bg {
+  fill: none;
+  stroke: var(--bg-600);
+  stroke-width: 10;
+}
+
+.gauge-fill {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 314;
+  stroke-dashoffset: 314;
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.5s ease;
+}
+
+.gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.gauge-score {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.gauge-label {
+  font-size: 0.75rem;
+  color: var(--text-300);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.score-info h2 { margin-bottom: var(--space-3); }
+
+.safety-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: var(--space-4);
+}
+
+.safety-excellent { background: rgba(16,185,129,0.15); color: var(--success);  border: 1px solid rgba(16,185,129,0.4); }
+.safety-good      { background: rgba(16,185,129,0.1);  color: #34D399;          border: 1px solid rgba(52,211,153,0.4); }
+.safety-moderate  { background: rgba(245,158,11,0.15); color: var(--accent-warm); border: 1px solid rgba(245,158,11,0.4); }
+.safety-poor      { background: rgba(249,115,22,0.15); color: var(--warning);   border: 1px solid rgba(249,115,22,0.4); }
+.safety-dangerous { background: rgba(239,68,68,0.15);  color: var(--danger);    border: 1px solid rgba(239,68,68,0.4); }
+
+.score-summary {
+  color: var(--text-200);
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.score-stats {
+  display: flex;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stat-num {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-family: var(--font-display);
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--text-400);
+  font-weight: 500;
+}
+
+/* ── Section Title ── */
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-100);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.section-title .icon {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+}
+.icon-red    { background: rgba(239,68,68,0.15); }
+.icon-amber  { background: rgba(245,158,11,0.15); }
+.icon-green  { background: rgba(16,185,129,0.15); }
+.icon-purple { background: rgba(124,58,237,0.15); }
+
+/* ── Ingredient Cards ── */
+.ingredients-section { margin-bottom: var(--space-8); }
+
+.ingredient-card {
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-3);
+  overflow: hidden;
+  transition: border-color var(--transition-base);
+  cursor: pointer;
+}
+
+.ingredient-card:hover { border-color: var(--border-strong); }
+
+.ingredient-card.harmful { border-left: 3px solid var(--danger); }
+.ingredient-card.caution { border-left: 3px solid var(--warning); }
+.ingredient-card.safe    { border-left: 3px solid var(--success); }
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+}
+
+.card-header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.card-rating-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-safe    { background: var(--success); box-shadow: 0 0 8px var(--success); }
+.dot-caution { background: var(--warning); box-shadow: 0 0 8px var(--warning); }
+.dot-harmful { background: var(--danger);  box-shadow: 0 0 8px var(--danger); }
+
+.card-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-100);
+}
+
+.card-category {
+  font-size: 0.75rem;
+  color: var(--text-400);
+}
+
+.card-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ewg-score {
+  font-size: 0.72rem;
+  color: var(--text-400);
+}
+
+.card-chevron {
+  color: var(--text-400);
+  font-size: 0.7rem;
+  transition: transform var(--transition-base);
+}
+.ingredient-card.open .card-chevron { transform: rotate(180deg); }
+
+.card-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.2s ease;
+}
+.ingredient-card.open .card-body { max-height: 300px; }
+
+.card-body-inner {
+  padding: 0 var(--space-5) var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
+.card-reason {
+  color: var(--text-200);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  margin: var(--space-3) 0 var(--space-2);
+}
+
+.affected-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.affected-chip {
+  padding: 2px 10px;
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.25);
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  color: var(--danger);
+}
+.ingredient-card.safe .affected-chip {
+  background: rgba(16,185,129,0.1);
+  border-color: rgba(16,185,129,0.25);
+  color: var(--success);
+}
+.ingredient-card.caution .affected-chip {
+  background: rgba(249,115,22,0.1);
+  border-color: rgba(249,115,22,0.25);
+  color: var(--warning);
+}
+
+/* ── Top Concerns Banner ── */
+.concerns-banner {
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: rgba(239,68,68,0.08);
+  border: 1px solid rgba(239,68,68,0.2);
+  margin-bottom: var(--space-8);
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.concerns-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.concerns-list li {
+  font-size: 0.88rem;
+  color: var(--text-200);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.concerns-list li::before {
+  content: "⚠";
+  color: var(--danger);
+  font-size: 0.8rem;
+}
+
+/* ── Alternatives ── */
+.alternatives-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.alt-card {
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  transition: all var(--transition-base);
+}
+.alt-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(6,214,160,0.1);
+  transform: translateY(-2px);
+}
+
+.alt-brand {
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.alt-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-100);
+  margin-bottom: var(--space-2);
+}
+
+.alt-reason {
+  font-size: 0.8rem;
+  color: var(--text-300);
+  line-height: 1.5;
+}
+
+/* ── Personalized Tip ── */
+.tip-card {
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(6,214,160,0.08));
+  border: 1px solid rgba(124,58,237,0.25);
+  margin-bottom: var(--space-8);
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.tip-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.tip-text {
+  color: var(--text-200);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+/* ── Action Buttons ── */
+.results-actions {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  margin-top: var(--space-8);
+}
+
+/* ── Ingredient filter tabs ── */
+.filter-tabs {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-300);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-family: var(--font-sans);
+}
+.filter-tab:hover { border-color: var(--border-strong); color: var(--text-100); }
+.filter-tab.active-all      { background: var(--bg-600); color: var(--text-100); border-color: var(--border-strong); }
+.filter-tab.active-harmful  { background: rgba(239,68,68,0.15); color: var(--danger); border-color: rgba(239,68,68,0.4); }
+.filter-tab.active-caution  { background: rgba(249,115,22,0.15); color: var(--warning); border-color: rgba(249,115,22,0.4); }
+.filter-tab.active-safe     { background: rgba(16,185,129,0.15); color: var(--success); border-color: rgba(16,185,129,0.4); }
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .score-hero { flex-direction: column; text-align: center; gap: var(--space-6); padding: var(--space-6); }
+  .score-stats { justify-content: center; }
+  .results-actions { flex-direction: column; }
+}
